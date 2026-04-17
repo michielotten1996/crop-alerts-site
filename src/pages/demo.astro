@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const scores = [
+  { crop: 'Potato', overall_risk: 'HIGH',   diseases: [{ disease: 'Late Blight (P. infestans)', risk: 'HIGH' }, { disease: 'Early Blight (A. solani)', risk: 'MEDIUM' }] },
+  { crop: 'Wheat',  overall_risk: 'MEDIUM', diseases: [{ disease: 'Septoria Leaf Blotch', risk: 'MEDIUM' }, { disease: 'Fusarium Head Blight', risk: 'LOW' }] },
+  { crop: 'Tomato', overall_risk: 'LOW',    diseases: [{ disease: 'Late Blight (P. infestans)', risk: 'LOW' }, { disease: 'Botrytis (Grey Mould)', risk: 'LOW' }] },
+];
+
+const actions: Record<string, string> = {
+  HIGH:   'High infection risk. Apply fungicide within 48 hours and increase field scouting.',
+  MEDIUM: 'Scout fields this week. Consider preventive fungicide application.',
+  LOW:    'No action needed. Continue routine monitoring.',
+};
+
+const badgeClass: Record<string, string> = {
+  HIGH: 'badge--high', MEDIUM: 'badge--medium', LOW: 'badge--low',
+};
+---
+<BaseLayout title="Sample Report — CropAlert" description="See what a CropAlert weekly disease risk report looks like.">
+  <Nav />
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <p class="eyebrow">Sample report</p>
+        <h1>This is what you get<br />every Monday morning.</h1>
+        <p class="page-lead">A clear, actionable risk report for each of your crops — based on real 7-day weather forecasts.</p>
+      </div>
+    </div>
+    <section class="section">
+      <div class="container report-wrap">
+        <div class="report-meta">
+          <strong>Weekly Crop Disease Alert</strong>
+          <span>April 14, 2026 · Groningen, Netherlands</span>
+        </div>
+        {scores.map(s => (
+          <div class="crop-card">
+            <div class="crop-header">
+              <span class="crop-name">{s.crop}</span>
+              <span class={`badge ${badgeClass[s.overall_risk]}`}>{s.overall_risk} RISK</span>
+            </div>
+            {s.diseases.map(d => (
+              <div class="disease-row">
+                <span>{d.disease}</span>
+                <span class={`badge ${badgeClass[d.risk]}`}>{d.risk}</span>
+              </div>
+            ))}
+            <div class={`action-box action--${s.overall_risk.toLowerCase()}`}>
+              <strong>Recommended action:</strong> {actions[s.overall_risk]}
+            </div>
+          </div>
+        ))}
+        <div class="demo-cta">
+          <p>Like what you see?</p>
+          <a href="/#signup" class="btn btn-primary">Start your free 2-week trial →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .page-header { padding: 7rem 0 4rem; background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+  .page-header h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem; }
+  .page-lead { color: var(--text-muted); font-size: 1.05rem; max-width: 480px; line-height: 1.8; }
+
+  .report-wrap { max-width: 640px; }
+  .report-meta { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem; }
+  .report-meta strong { font-size: 0.9rem; }
+  .report-meta span { font-size: 0.8rem; color: var(--text-muted); }
+
+  .crop-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 1rem; }
+  .crop-header { display: flex; justify-content: space-between; align-items: center; padding: 0.875rem 1.25rem; background: var(--bg-card); border-bottom: 1px solid var(--border); }
+  .crop-name { font-weight: 700; font-size: 0.95rem; }
+  .disease-row { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 1.25rem; border-bottom: 1px solid var(--border); font-size: 0.85rem; color: var(--text-muted); }
+  .action-box { padding: 0.875rem 1.25rem; font-size: 0.82rem; line-height: 1.65; }
+  .action--high   { background: #1a0a0a; border-left: 3px solid #ef4444; color: #fca5a5; }
+  .action--medium { background: #1a1400; border-left: 3px solid #eab308; color: #fde047; }
+  .action--low    { background: #0a1a0e; border-left: 3px solid #22c55e; color: #86efac; }
+
+  .badge { padding: 0.2rem 0.6rem; border-radius: 99px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .badge--high   { background: #fee2e2; color: #991b1b; }
+  .badge--medium { background: #fef9c3; color: #854d0e; }
+  .badge--low    { background: #dcfce7; color: #166534; }
+
+  .demo-cta { margin-top: 2.5rem; padding: 2rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); text-align: center; }
+  .demo-cta p { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.95rem; }
+</style>

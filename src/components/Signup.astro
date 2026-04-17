@@ -1,0 +1,66 @@
+---
+---
+<section class="section" id="signup">
+  <div class="container">
+    <p class="eyebrow">Get started</p>
+    <h2 class="section-title">Start your free 2-week trial</h2>
+    <p class="section-lead">No credit card. No commitment. Just weekly crop disease alerts tailored to your location.</p>
+    <form class="signup-form" name="crop-alert-signup" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="crop-alert-signup" />
+      <p style="display:none"><input name="bot-field" /></p>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="Jan de Vries" required />
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="jan@farm.nl" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="location">Location (town or region)</label>
+        <input type="text" id="location" name="location" placeholder="e.g. Groningen, Netherlands" required />
+      </div>
+
+      <div class="field">
+        <label>Crops you grow</label>
+        <div class="checkboxes">
+          {['Potato', 'Wheat', 'Tomato', 'Grape', 'Corn'].map(crop => (
+            <label class="checkbox-label">
+              <input type="checkbox" name="crops" value={crop.toLowerCase()} />
+              {crop}
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Start free trial →</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .signup-form { max-width: 560px; display: flex; flex-direction: column; gap: 1.25rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field { display: flex; flex-direction: column; gap: 0.4rem; }
+  label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+  input[type="text"], input[type="email"] {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.65rem 0.875rem;
+    font-size: 0.9rem;
+    color: var(--text);
+    font-family: inherit;
+    transition: border-color 0.15s;
+  }
+  input:focus { outline: none; border-color: var(--accent); }
+  input::placeholder { color: var(--text-muted); }
+  .checkboxes { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .checkbox-label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; color: var(--text-muted); cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .checkbox-label input { accent-color: var(--accent); width: 14px; height: 14px; }
+  @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+</style>

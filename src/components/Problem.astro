@@ -1,0 +1,36 @@
+---
+---
+<section class="section section--alt" id="problem">
+  <div class="container">
+    <p class="eyebrow">The problem</p>
+    <h2 class="section-title">Most farmers find out too late.</h2>
+    <p class="section-lead">By the time you see symptoms, the infection has already spread. Disease management is a race against the weather — and most farmers are running it blind.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🌧️</div>
+        <h3>Weather drives disease</h3>
+        <p>90% of crop disease outbreaks are triggered by specific humidity, temperature, and rainfall combinations. These conditions are forecastable days in advance.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⏰</div>
+        <h3>Timing is everything</h3>
+        <p>Preventive fungicide applied before infection is 3–5× more effective than curative treatment. A 48-hour warning window is the difference between a healthy yield and a lost one.</p>
+      </div>
+      <div class="card card--highlight">
+        <div class="card-icon">📊</div>
+        <h3>The data exists — nobody uses it</h3>
+        <p>Open weather APIs and decades of disease research make early warning technically trivial. CropAlert does the math and sends you the answer every week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
+  .card--highlight { border-top: 3px solid var(--accent); }
+  .card-icon { font-size: 1.75rem; margin-bottom: 1rem; }
+  .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.75; }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+</style>

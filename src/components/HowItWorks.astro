@@ -1,0 +1,33 @@
+---
+const steps = [
+  { num: '01', title: 'Tell us your location & crops', desc: 'Enter your coordinates (or nearest town) and which crops you grow. Takes 60 seconds.' },
+  { num: '02', title: 'We crunch the data',            desc: 'Every week we pull the 7-day weather forecast and run it against disease outbreak models for your specific crops.' },
+  { num: '03', title: 'You get a clear risk report',   desc: 'Every Monday morning: a simple email with LOW / MEDIUM / HIGH risk per crop and a recommended action.' },
+];
+---
+<section class="section" id="how-it-works">
+  <div class="container">
+    <p class="eyebrow">How it works</p>
+    <h2 class="section-title">Simple. Automatic. Actionable.</h2>
+    <div class="steps">
+      {steps.map(s => (
+        <div class="step">
+          <div class="step-num">{s.num}</div>
+          <div class="step-body">
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .steps { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; max-width: 700px; }
+  .step { display: flex; align-items: flex-start; gap: 1.5rem; padding: 1.75rem 2rem; border-bottom: 1px solid var(--border); background: var(--bg-card); }
+  .step:last-child { border-bottom: none; }
+  .step-num { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; color: var(--accent); background: var(--accent-dim); border-radius: 4px; padding: 0.25rem 0.5rem; flex-shrink: 0; margin-top: 2px; }
+  .step h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .step p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; margin: 0; }
+</style>

@@ -1,0 +1,40 @@
+---
+const links = [
+  { href: '/#how-it-works', label: 'How it works' },
+  { href: '/#pricing',      label: 'Pricing' },
+  { href: '/demo',          label: 'See a report' },
+];
+---
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-icon">🌾</span>
+      <span class="logo-text">CropAlert</span>
+    </a>
+    <ul class="nav-links">
+      {links.map(l => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+    <a href="/#signup" class="btn btn-primary nav-cta">Start free trial</a>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<style>
+  .nav { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--border); height: 64px; display: flex; align-items: center; }
+  .nav-inner { display: flex; align-items: center; gap: 2rem; }
+  .logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; margin-right: auto; }
+  .logo-icon { font-size: 1.4rem; }
+  .logo-text { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+  .nav-links { display: flex; gap: 0.25rem; list-style: none; }
+  .nav-links a { padding: 0.4rem 0.75rem; font-size: 0.875rem; color: var(--text-muted); border-radius: var(--radius); transition: color 0.15s; }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  .nav-cta { font-size: 0.85rem; padding: 0.5rem 1.2rem; }
+  .burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+  .burger span { display: block; width: 22px; height: 2px; background: var(--text-muted); border-radius: 2px; }
+  @media (max-width: 720px) {
+    .nav-links, .nav-cta { display: none; }
+    .burger { display: flex; }
+  }
+</style>

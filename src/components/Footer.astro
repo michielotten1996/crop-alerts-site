@@ -1,0 +1,27 @@
+---
+---
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="logo-icon">🌾</span>
+      <span class="logo-text">CropAlert</span>
+    </div>
+    <p class="footer-copy">© {new Date().getFullYear()} CropAlert · Weekly crop disease early warning</p>
+    <div class="footer-links">
+      <a href="/demo">Sample report</a>
+      <a href="#signup">Sign up</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--border); padding: 2rem 0; background: var(--bg-alt); }
+  .footer-inner { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .footer-brand { display: flex; align-items: center; gap: 0.5rem; margin-right: auto; }
+  .logo-icon { font-size: 1.2rem; }
+  .logo-text { font-weight: 800; font-size: 0.95rem; color: var(--text); }
+  .footer-copy { font-size: 0.78rem; color: var(--text-muted); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.78rem; color: var(--text-muted); }
+  .footer-links a:hover { color: var(--text); }
+</style>

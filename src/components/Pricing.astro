@@ -1,0 +1,42 @@
+---
+const features = [
+  'Weekly disease risk report by email',
+  'All 5 major crops: potato, wheat, tomato, grape, corn',
+  '7-day weather forecast analysis',
+  'LOW / MEDIUM / HIGH risk with recommended actions',
+  'Up to 3 locations',
+  'Cancel anytime',
+];
+---
+<section class="section section--alt" id="pricing">
+  <div class="container">
+    <p class="eyebrow">Pricing</p>
+    <h2 class="section-title">One plan. Everything included.</h2>
+    <div class="pricing-card">
+      <div class="pricing-left">
+        <div class="price-amount">€9<span>/month</span></div>
+        <p class="price-sub">2-week free trial · No credit card required</p>
+        <a href="#signup" class="btn btn-primary">Start free trial</a>
+      </div>
+      <ul class="feature-list">
+        {features.map(f => (
+          <li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            {f}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing-card { background: var(--bg-card); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 2.5rem; display: grid; grid-template-columns: 260px 1fr; gap: 3rem; align-items: center; max-width: 720px; }
+  .price-amount { font-size: 3rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.5rem; }
+  .price-amount span { font-size: 1.1rem; font-weight: 500; color: var(--text-muted); }
+  .price-sub { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6; }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .feature-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.875rem; color: var(--text-muted); }
+  .feature-list li svg { color: var(--accent); flex-shrink: 0; }
+  @media (max-width: 600px) { .pricing-card { grid-template-columns: 1fr; } }
+</style>
